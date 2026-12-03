@@ -5,11 +5,11 @@ export const founderName = "Shubham Salehria";
  * Canonical origin for the live site — used for canonical links, Open Graph
  * URLs, the sitemap, and JSON-LD.
  *
- * ⚠️ SET THIS TO YOUR REAL DOMAIN BEFORE LAUNCH. A canonical tag pointing at
- * the wrong host actively hurts search ranking, so this is the one value that
- * must be correct. It is referenced in exactly one place so you only edit here.
+ * This is the apex domain with no `www`. Make sure the host redirects
+ * www.thyraworld.com -> thyraworld.com (301) so there is only ever one
+ * canonical host; serving both splits ranking signals between them.
  */
-export const siteUrl = "https://www.thyraworld.in";
+export const siteUrl = "https://thyraworld.com";
 
 export const contactEmail = "shubham.salehria1994@gmail.com";
 export const whatsappNumber = "918894303410";
