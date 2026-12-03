@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, FileText, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import Button from "../components/Button.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
+import Seo from "../components/Seo.jsx";
+import { organizationLd, routeMeta } from "../data/seo.js";
 import { contactEmail, createWhatsAppLink, whatsappDisplay } from "../data/site.js";
 
 /**
@@ -41,6 +43,7 @@ function Callout({ tone = "amber", icon: Icon = AlertTriangle, children }) {
 export function PrivacyPolicyPage() {
   return (
     <PolicyShell
+      path="/privacy"
       eyebrow="Privacy Policy"
       icon={ShieldCheck}
       title="How we handle your information"
@@ -50,8 +53,8 @@ export function PrivacyPolicyPage() {
         <p>
           When you fill in a form on this site, we receive whatever you type into it —
           typically your name, email address, WhatsApp number, city, and your message.
-          If you apply to work with us as a freelance crocheter, that also includes your
-          experience and any portfolio link you share. If you join the crochet learning
+          If you enquire about a gift or pre-order, that also includes the occasion,
+          rough quantity and the date you need it. If you join the crochet learning
           waitlist, it includes your skill level and preferred format.
         </p>
         <p>
@@ -67,8 +70,8 @@ export function PrivacyPolicyPage() {
       <Section title="Why we collect it">
         <p>
           Only to reply to you and to fulfil what you asked for — answering a product
-          question, arranging a custom order, responding to a freelance application, or
-          letting you know when crochet sessions start in your area.
+          question, arranging a custom order or gift pre-order, or letting you know
+          when crochet sessions start in your area.
         </p>
       </Section>
 
@@ -125,6 +128,7 @@ export function PrivacyPolicyPage() {
 export function RefundPolicyPage() {
   return (
     <PolicyShell
+      path="/refund-policy"
       eyebrow="Refund &amp; Cancellation Policy"
       icon={FileText}
       title="Orders, cancellations, and refunds"
@@ -201,9 +205,16 @@ export function RefundPolicyPage() {
   );
 }
 
-function PolicyShell({ eyebrow, icon, title, description, children }) {
+function PolicyShell({ eyebrow, icon, title, description, path, children }) {
+  const meta = routeMeta[path];
   return (
     <div className="relative">
+      <Seo
+        title={meta.title}
+        description={meta.description}
+        path={path}
+        jsonLd={[organizationLd]}
+      />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-soft" />
 
       <section className="section-padding">

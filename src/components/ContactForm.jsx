@@ -9,20 +9,36 @@ const EMPTY = {
   phone: "",
   city: "",
   message: "",
-  // Freelance-specific
-  experience: "",
-  craftTypes: "",
-  portfolio: "",
+  // Gifting / pre-order specific
+  occasion: "",
+  quantity: "",
+  neededBy: "",
   // Learning-specific
   skillLevel: "",
   learnMode: "",
 };
 
-const experienceOptions = [
-  "Just started (under 6 months)",
-  "Comfortable (6 months – 2 years)",
-  "Experienced (2–5 years)",
-  "Very experienced (5+ years)",
+const occasionOptions = [
+  "Diwali",
+  "Raksha Bandhan",
+  "Karva Chauth",
+  "Navratri",
+  "Christmas / New Year",
+  "Wedding — gifts for family",
+  "Wedding — return gifts for guests",
+  "Wedding — gifts for kids",
+  "Birthday",
+  "Anniversary",
+  "Housewarming",
+  "Other / not sure yet",
+];
+
+const quantityOptions = [
+  "Just one",
+  "2–5 pieces",
+  "6–15 pieces",
+  "16–40 pieces",
+  "40+ (bulk)",
 ];
 
 const skillLevelOptions = [
@@ -65,7 +81,7 @@ export default function ContactForm({ defaultType }) {
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const isFreelance = type === "Freelance crocheter";
+  const isGifting = type === "Gift or pre-order";
   const isLearning = type === "Learn crochet";
 
   const handleSubmit = async (e) => {
@@ -84,10 +100,10 @@ export default function ContactForm({ defaultType }) {
       message: form.message,
     };
 
-    if (isFreelance) {
-      payload.experience = form.experience;
-      payload.craftTypes = form.craftTypes;
-      payload.portfolio = form.portfolio;
+    if (isGifting) {
+      payload.occasion = form.occasion;
+      payload.quantity = form.quantity;
+      payload.neededBy = form.neededBy;
     }
     if (isLearning) {
       payload.skillLevel = form.skillLevel;
@@ -237,26 +253,26 @@ export default function ContactForm({ defaultType }) {
         </div>
       </div>
 
-      {/* ---- Freelance-only fields ---- */}
-      {isFreelance && (
-        <div className="mt-4 grid gap-4 rounded-2xl border border-candy-violet/20 bg-candy-violet/[0.05] p-4 sm:grid-cols-2">
+      {/* ---- Gifting / pre-order fields ---- */}
+      {isGifting && (
+        <div className="mt-4 grid gap-4 rounded-2xl border border-candy-pink/20 bg-candy-pink/[0.05] p-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-candy-violet">
-              About your crochet work
+            <p className="mb-1 text-xs font-bold uppercase tracking-[0.14em] text-candy-pink">
+              About the gift
             </p>
           </div>
           <div>
-            <label className="field-label" htmlFor="cf-exp">
-              How long have you been crocheting?
+            <label className="field-label" htmlFor="cf-occasion">
+              Occasion
             </label>
             <select
-              id="cf-exp"
+              id="cf-occasion"
               className="field-input"
-              value={form.experience}
-              onChange={set("experience")}
+              value={form.occasion}
+              onChange={set("occasion")}
             >
               <option value="">Select...</option>
-              {experienceOptions.map((o) => (
+              {occasionOptions.map((o) => (
                 <option key={o} value={o}>
                   {o}
                 </option>
@@ -264,28 +280,38 @@ export default function ContactForm({ defaultType }) {
             </select>
           </div>
           <div>
-            <label className="field-label" htmlFor="cf-portfolio">
-              Instagram or portfolio link
+            <label className="field-label" htmlFor="cf-qty">
+              Roughly how many?
             </label>
-            <input
-              id="cf-portfolio"
+            <select
+              id="cf-qty"
               className="field-input"
-              value={form.portfolio}
-              onChange={set("portfolio")}
-              placeholder="@yourhandle or a link"
-            />
+              value={form.quantity}
+              onChange={set("quantity")}
+            >
+              <option value="">Select...</option>
+              {quantityOptions.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))}
+            </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="field-label" htmlFor="cf-craft">
-              What do you most enjoy making?
+            <label className="field-label" htmlFor="cf-needed">
+              When do you need it in hand?
             </label>
             <input
-              id="cf-craft"
+              id="cf-needed"
+              type="date"
               className="field-input"
-              value={form.craftTypes}
-              onChange={set("craftTypes")}
-              placeholder="Bags, amigurumi, coasters, wearables..."
+              value={form.neededBy}
+              onChange={set("neededBy")}
             />
+            <p className="mt-2 text-[11px] leading-5 text-ink-400">
+              Everything is crocheted by hand, so festival and wedding dates fill up.
+              Four to six weeks is comfortable for a bulk order.
+            </p>
           </div>
         </div>
       )}
@@ -343,8 +369,8 @@ export default function ContactForm({ defaultType }) {
 
       <div className="mt-4">
         <label className="field-label" htmlFor="cf-message">
-          {isFreelance
-            ? "Tell us a little about yourself"
+          {isGifting
+            ? "Anything else we should know?"
             : isLearning
               ? "Anything you'd especially like to learn?"
               : "Your message *"}
@@ -352,12 +378,12 @@ export default function ContactForm({ defaultType }) {
         <textarea
           id="cf-message"
           className="field-input min-h-[140px] resize-y"
-          required={!isFreelance && !isLearning}
+          required={!isGifting && !isLearning}
           value={form.message}
           onChange={set("message")}
           placeholder={
-            isFreelance
-              ? "What you make, how much time you have each week, what you're hoping for..."
+            isGifting
+              ? "Colours, who it's for, whether it needs wrapping separately..."
               : isLearning
                 ? "Granny squares, amigurumi, reading patterns, making bags..."
                 : "Tell us what you have in mind — colours, sizes, occasion, delivery date..."

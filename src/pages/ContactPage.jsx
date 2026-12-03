@@ -5,10 +5,12 @@ import {
   MapPin,
   MessageCircle,
   Palette,
-  Scissors,
+  Gift,
 } from "lucide-react";
 import ContactForm from "../components/ContactForm.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
+import Seo from "../components/Seo.jsx";
+import { breadcrumbLd, organizationLd, routeMeta } from "../data/seo.js";
 import {
   contactEmail,
   createWhatsAppLink,
@@ -56,11 +58,11 @@ const helpCards = [
     accent: "#FF6B4A",
   },
   {
-    title: "Freelance crocheters",
+    title: "Gifts & pre-orders",
     description:
-      "Love crocheting and want paid work you can do from home, at your own pace? Choose “Work with us” in the form above.",
-    icon: Scissors,
-    accent: "#A78BFA",
+      "Festival hampers, wedding return gifts, or something for the kids and buas? Pick “Gift / pre-order” above and tell us the date.",
+    icon: Gift,
+    accent: "#7C3AED",
   },
   {
     title: "Learn crochet",
@@ -81,6 +83,19 @@ const helpCards = [
 export default function ContactPage() {
   return (
     <div className="relative">
+      <Seo
+        title={routeMeta["/contact"].title}
+        description={routeMeta["/contact"].description}
+        path="/contact"
+        jsonLd={[
+          organizationLd,
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
+
       <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-hero" />
       <div className="pointer-events-none absolute inset-0 -z-10  opacity-50" />
 
@@ -90,7 +105,7 @@ export default function ContactPage() {
             eyebrow="Contact Us"
             icon={MessageCircle}
             title="Let’s create something beautiful"
-            description="Product enquiry, custom order, freelance application, or joining the crochet community — it all starts with this form."
+            description="A product question, a custom order, a festival or wedding pre-order, or joining the crochet community — it all starts with this form."
           />
 
           {/* Quick channels */}

@@ -1,8 +1,10 @@
 import { HeartHandshake, MapPin, Palette, Users } from "lucide-react";
 import AboutFounder from "../components/AboutFounder.jsx";
 import ContactCTA from "../components/ContactCTA.jsx";
-import JoinSection from "../components/JoinSection.jsx";
+import CommunitySection from "../components/CommunitySection.jsx";
+import Seo from "../components/Seo.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
+import { breadcrumbLd, organizationLd, routeMeta } from "../data/seo.js";
 
 const values = [
   {
@@ -38,6 +40,19 @@ const values = [
 export default function AboutPage() {
   return (
     <div className="relative">
+      <Seo
+        title={routeMeta["/about"].title}
+        description={routeMeta["/about"].description}
+        path="/about"
+        jsonLd={[
+          organizationLd,
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        ]}
+      />
+
       <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-hero" />
 
       <section className="section-padding">
@@ -102,7 +117,7 @@ export default function AboutPage() {
       </section>
 
       <AboutFounder />
-      <JoinSection />
+      <CommunitySection />
       <ContactCTA title="Have a custom handmade idea?" />
     </div>
   );

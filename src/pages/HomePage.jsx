@@ -3,11 +3,14 @@ import Button from "../components/Button.jsx";
 import CategoryCard from "../components/CategoryCard.jsx";
 import ContactCTA from "../components/ContactCTA.jsx";
 import InstagramSection from "../components/InstagramSection.jsx";
-import JoinSection from "../components/JoinSection.jsx";
+import CommunitySection from "../components/CommunitySection.jsx";
+import GiftingSection from "../components/GiftingSection.jsx";
+import Seo from "../components/Seo.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
 import { bags, featuredCategories } from "../data/products.js";
 import { createWhatsAppLink } from "../data/site.js";
+import { itemListLd, organizationLd, routeMeta, websiteLd } from "../data/seo.js";
 
 const whyCards = [
   {
@@ -45,6 +48,13 @@ export default function HomePage() {
 
   return (
     <>
+      <Seo
+        title={routeMeta["/"].title}
+        description={routeMeta["/"].description}
+        path="/"
+        jsonLd={[organizationLd, websiteLd, itemListLd(bags)]}
+      />
+
       {/* ---------------------------- HERO ---------------------------- */}
       <section className="relative isolate overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-hero" />
@@ -170,7 +180,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <JoinSection />
+      <GiftingSection />
+      <CommunitySection />
       <InstagramSection />
       <ContactCTA />
     </>

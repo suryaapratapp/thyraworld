@@ -8,6 +8,7 @@ import { createWhatsAppLink } from "../data/site.js";
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Products", to: "/products" },
+  { label: "Gifting", to: "/gifting" },
   { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];

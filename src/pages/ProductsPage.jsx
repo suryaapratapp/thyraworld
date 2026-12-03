@@ -5,7 +5,9 @@ import Button from "../components/Button.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import ProductFilters from "../components/ProductFilters.jsx";
 import SectionHeader from "../components/SectionHeader.jsx";
-import { products } from "../data/products.js";
+import { bags, products } from "../data/products.js";
+import Seo from "../components/Seo.jsx";
+import { breadcrumbLd, itemListLd, organizationLd, routeMeta } from "../data/seo.js";
 import { createWhatsAppLink } from "../data/site.js";
 
 export default function ProductsPage() {
@@ -74,6 +76,20 @@ export default function ProductsPage() {
 
   return (
     <div className="relative">
+      <Seo
+        title={routeMeta["/products"].title}
+        description={routeMeta["/products"].description}
+        path="/products"
+        jsonLd={[
+          organizationLd,
+          itemListLd(bags),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+          ]),
+        ]}
+      />
+
       <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-soft" />
 
       <section className="section-padding">

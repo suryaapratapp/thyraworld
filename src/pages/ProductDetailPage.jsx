@@ -14,6 +14,8 @@ import ProductCard from "../components/ProductCard.jsx";
 import { bagById, bags } from "../data/bags.js";
 import { createWhatsAppLink } from "../data/site.js";
 import { getYarn } from "../data/yarns.js";
+import Seo from "../components/Seo.jsx";
+import { breadcrumbLd, organizationLd, productLd } from "../data/seo.js";
 
 export default function ProductDetailPage() {
   const { productId } = useParams();
@@ -33,17 +35,15 @@ export default function ProductDetailPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [product]);
 
-  // App's meta map only knows static routes, so set our own here.
-  useEffect(() => {
-    if (!product) return;
-    document.title = `${product.name} | Thyra World`;
-    const el = document.querySelector('meta[name="description"]');
-    if (el) el.content = `${product.tagline}. ${product.description}`.slice(0, 300);
-  }, [product]);
-
   if (!product) {
     return (
       <section className="section-padding">
+        <Seo
+          title="Product not found | Thyra World"
+          description="This product may have been renamed or sold. Browse the rest of the handmade collection."
+          path="/products"
+          noindex
+        />
         <div className="shell">
           <div className="card p-10 text-center">
             <h1 className="font-display text-3xl font-bold text-ink-900">
@@ -72,8 +72,28 @@ export default function ProductDetailPage() {
   const related = bags.filter((b) => b.id !== product.id).slice(0, 3);
   const step = (d) => setActive((i) => (i + d + photos.length) % photos.length);
 
+  const seoTitle = `${product.code ? `${product.code} — ` : ""}${product.name} | Handmade Crochet Bag | Thyra World`;
+  const seoDescription = `${product.tagline}. ${product.description}`.slice(0, 300);
+
   return (
     <div className="relative">
+      <Seo
+        title={seoTitle}
+        description={seoDescription}
+        path={`/products/${product.id}`}
+        image={product.photos[0].full}
+        type="product"
+        jsonLd={[
+          organizationLd,
+          productLd(product),
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Products", path: "/products" },
+            { name: product.name, path: `/products/${product.id}` },
+          ]),
+        ]}
+      />
+
       <div className="pointer-events-none absolute inset-0 -z-10 bg-mesh-soft" />
 
       <section className="pb-10 pt-8">

@@ -12,6 +12,7 @@ import {
 const footerLinks = [
   { label: "Home", to: "/" },
   { label: "Products", to: "/products" },
+  { label: "Gifting & Pre-orders", to: "/gifting" },
   { label: "About Us", to: "/about" },
   { label: "Contact Us", to: "/contact" },
 ];

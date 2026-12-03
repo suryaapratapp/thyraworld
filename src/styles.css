@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -13,14 +13,15 @@
   body {
     margin: 0;
     min-width: 320px;
-    background: #fefcff;
-    color: #1b1b2f;
+    background: #fffcfd;
+    color: #1a1726;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: rgba(255, 77, 141, 0.22);
-    color: #1b1b2f;
+    background: rgba(255, 77, 141, 0.18);
+    color: #1a1726;
   }
 
   ::-webkit-scrollbar {
@@ -28,43 +29,63 @@
     height: 11px;
   }
   ::-webkit-scrollbar-track {
-    background: #fbf7fd;
+    background: #fdf8fb;
   }
   ::-webkit-scrollbar-thumb {
-    background: #dcd8e6;
+    background: #dad3e4;
     border-radius: 999px;
-    border: 3px solid #fbf7fd;
+    border: 3px solid #fdf8fb;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a9a9c0;
+    background: #ada5c0;
   }
 
   :focus-visible {
     outline: 3px solid #ff4d8d;
     outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Headings default to the display face so individual components don't each
+     have to remember. */
+  h1,
+  h2,
+  h3 {
+    font-family: Fredoka, ui-rounded, system-ui, sans-serif;
+    letter-spacing: -0.018em;
   }
 }
 
 @layer components {
   .section-padding {
-    @apply py-14 sm:py-16 lg:py-24;
+    @apply py-16 sm:py-20 lg:py-28;
   }
 
   .shell {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
   }
 
-  /* Core surface — white card with a soft lilac hairline */
+  /* Core surface. The hairline is a touch lighter than the old one and the
+     shadow is layered, which reads far softer at card size. */
   .card {
     @apply rounded-3xl border border-ink-100 bg-white shadow-soft;
   }
 
   .card-hover {
-    @apply transition duration-300 hover:-translate-y-1 hover:border-ink-200 hover:shadow-lift;
+    @apply transition duration-300 ease-smooth hover:-translate-y-1 hover:border-ink-200 hover:shadow-card;
+  }
+
+  /* Tinted panel used for gifting / supporting content. */
+  .panel {
+    @apply rounded-3xl border border-ink-100 bg-canvas-soft;
   }
 
   .eyebrow {
     @apply inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-candy-pink shadow-soft;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-[11px] font-bold text-ink-500;
   }
 
   .field-input {
@@ -76,11 +97,22 @@
   }
 
   .prose-thyra {
-    @apply space-y-5 text-base leading-8 text-ink-500 sm:text-lg;
+    @apply space-y-5 text-base leading-[1.85] text-ink-500 sm:text-[1.0625rem];
   }
 
   .text-candy {
     @apply bg-candy-gradient bg-clip-text text-transparent;
+  }
+
+  /* bg-clip-text crops descenders to the line box — gradient headings need
+     room for the "y" in "joy". */
+  .text-candy-block {
+    @apply text-candy inline-block pb-[0.12em];
+  }
+
+  /* Thin top rule used to separate stacked sections without a hard border. */
+  .rule-soft {
+    @apply border-t border-ink-100;
   }
 }
 
